@@ -2,6 +2,23 @@
 
 Vor dem Posten: Link in der Bio auf https://stehtmirzu.at setzen.
 
+## Profil
+
+**Benutzername:** `stehtmirzu` (falls vergeben: `stehtmirzu.at`)
+**Name** (wird in der Suche gefunden, max. 30 Zeichen): `Steht mir zu? Förderungen AT`
+**Kategorie:** Gemeinnützige Organisation oder Bildung (Professional-Konto)
+**Website/Link:** https://stehtmirzu.at
+
+**Bio** (118 von 150 Zeichen):
+
+```
+Welche Leistungen & Förderungen stehen dir zu? 🇦🇹
+Gratis-Check in 2 Min. · anonym · mit Link zum Antrag
+👇 Jetzt prüfen
+```
+
+**Profilbild:** `profilbild_fragezeichen.png` (wirkt auch winzig) oder `profilbild_wortmarke.png`.
+
 ## Reel (`reel.mp4`, 19 s, 1080×1920, ohne Ton)
 
 Musik direkt in Instagram hinzufügen (ruhiger, positiver Sound aus der Audio-Bibliothek).
