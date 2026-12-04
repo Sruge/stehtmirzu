@@ -85,4 +85,3 @@ Danach in GitHub unter *Settings → Pages → Custom domain* `stehtmirzu.at` ei
 Zertifikat da ist, *Enforce HTTPS* anhaken. Empfohlen: Domain unter *Profil-Settings → Pages* verifizieren
 (TXT-Eintrag), damit niemand anderer sie auf GitHub verwenden kann.
 
-Vor dem Livegang: Platzhalter in `impressum.html` und `datenschutz.html` ausfüllen.
