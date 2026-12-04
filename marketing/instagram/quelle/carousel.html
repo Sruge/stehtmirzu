@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+body{background:#888}
+.s{position:relative;width:1080px;height:1350px;overflow:hidden;margin-bottom:20px;padding:110px 96px}
+.t{background:var(--teal);color:#fff}
+.p{background:var(--paper)}
+.n{position:absolute;right:96px;top:70px;font-size:28px;opacity:.6}
+.brandline{position:absolute;left:96px;bottom:70px;font-size:36px}
+.t .brandline{color:#fff}
+.p .brandline{color:var(--teal)}
+.swipe{position:absolute;right:96px;bottom:70px;font-size:30px;opacity:.75}
+h1{font-size:110px;line-height:1.06;margin-top:230px}
+h2{font-size:78px;line-height:1.1;color:var(--teal)}
+.t h2{color:#fff}
+.lead{font-size:44px;line-height:1.35;margin-top:44px;opacity:.9}
+.hl{color:#ffd166}
+.list{margin-top:56px;display:grid;gap:22px}
+.item{display:flex;align-items:baseline;gap:24px;background:#fff;border:2px solid #e3e7e6;border-radius:24px;padding:24px 30px}
+.item b{font-size:40px;font-weight:600;color:var(--ink);flex:1}
+.item span{font-size:30px;color:var(--mute);text-align:right}
+.grid{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cell{background:#fff;border-radius:26px;padding:30px 32px;border:2px solid #e3e7e6}
+.cell .k{font-size:28px;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:.06em}
+.cell .v{font-size:36px;line-height:1.3;margin-top:10px}
+.steps{margin-top:90px;display:grid;gap:70px}
+.step{display:flex;gap:34px;align-items:flex-start}
+.step .num{flex:none;width:96px;height:96px;border-radius:50%;border:5px solid #fff;font-size:50px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.step .h{font-size:60px}
+.step .d{font-size:39px;opacity:.85;margin-top:8px;line-height:1.35}
+.checks{margin-top:90px;display:grid;gap:52px}
+.check{display:flex;gap:28px;align-items:flex-start;font-size:42px;line-height:1.3}
+.check i{flex:none;width:62px;height:62px;border-radius:50%;background:var(--teal);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:36px;margin-top:-4px}
+.check small{display:block;font-size:32px;color:var(--mute);margin-top:6px}
+.shot{position:absolute;left:560px;top:300px;width:440px;height:930px;border-radius:44px;padding:14px}
+.url{font-size:120px;margin-top:40px}
+.pill{display:inline-block;margin-top:44px;font-size:44px;background:#fff;color:var(--teal);padding:20px 40px;border-radius:999px;font-weight:600}
+</style></head><body>
+
+<!-- 1 Cover -->
+<section class="s t">
+  <div class="n">1/7</div>
+  <h1 class="serif">Steht dir Geld zu, das du <span class="hl">nie</span> beantragt hast?</h1>
+  <p class="lead">Viele Leistungen in Österreich gibt es nur auf Antrag. Wer nicht fragt, bekommt nichts.</p>
+  <div class="brandline brand">Steht mir zu?</div>
+  <div class="swipe">Wischen →</div>
+</section>
+
+<!-- 2 Laufende Leistungen -->
+<section class="s p">
+  <div class="n">2/7</div>
+  <h2 class="serif">Leistungen, die oft liegen bleiben</h2>
+  <div class="list">
+    <div class="item"><b>Wohnbeihilfe</b><span>Zuschuss zur Miete</span></div>
+    <div class="item"><b>Heizkostenzuschuss</b><span>je nach Bundesland</span></div>
+    <div class="item"><b>ORF-Beitrag-Befreiung</b><span>+ Strom-Sozialtarif</span></div>
+    <div class="item"><b>Arbeitnehmerveranlagung</b><span>5 Jahre rückwirkend</span></div>
+    <div class="item"><b>Rezeptgebühren-Befreiung</b><span>bei kleinem Einkommen</span></div>
+    <div class="item"><b>Schulbeihilfe</b><span>+ Schulveranstaltungshilfe</span></div>
+  </div>
+  <div class="brandline brand">Steht mir zu?</div>
+</section>
+
+<!-- 3 Vorhaben -->
+<section class="s p">
+  <div class="n">3/7</div>
+  <h2 class="serif">Du hast etwas vor? Auch dafür gibt es Geld.</h2>
+  <div class="grid">
+    <div class="cell"><div class="k">Bauen &amp; Kaufen</div><div class="v">Wohnbauförderung des Landes</div></div>
+    <div class="cell"><div class="k">Sanieren</div><div class="v">Kesseltausch, Sanierung, PV</div></div>
+    <div class="cell"><div class="k">Gründen</div><div class="v">Gründungsprogramm des AMS, NeuFöG</div></div>
+    <div class="cell"><div class="k">Weiterbilden</div><div class="v">Fachkräftestipendium, Bildungskonto</div></div>
+    <div class="cell"><div class="k">Kunst &amp; Kultur</div><div class="v">KSVF-Zuschuss, Stipendien</div></div>
+    <div class="cell"><div class="k">Angehörige pflegen</div><div class="v">Pflegekarenzgeld, Angehörigenbonus</div></div>
+  </div>
+  <div class="brandline brand">Steht mir zu?</div>
+</section>
+
+<!-- 4 So geht's -->
+<section class="s t">
+  <div class="n">4/7</div>
+  <h2 class="serif">So einfach geht's</h2>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><div><div class="h serif">Ein paar Eckdaten</div><div class="d">Bundesland, Alter, Haushalt, Einkommen, Wohnen</div></div></div>
+    <div class="step"><div class="num">2</div><div><div class="h serif">Passendes auswählen</div><div class="d">Du siehst sofort, was wahrscheinlich, möglich oder eher nicht in Frage kommt</div></div></div>
+    <div class="step"><div class="num">3</div><div><div class="h serif">Prüfen &amp; beantragen</div><div class="d">Ein paar Ja/Nein-Fragen, eine Einschätzung und der direkte Link zum offiziellen Antrag</div></div></div>
+  </div>
+  <div class="brandline brand">Steht mir zu?</div>
+</section>
+
+<!-- 5 Screenshot -->
+<section class="s p">
+  <div class="n">5/7</div>
+  <h2 class="serif" style="width:430px;font-size:68px">Mit Begründung statt Rätselraten</h2>
+  <p class="lead" style="width:430px;font-size:36px;color:var(--mute)">Du siehst, warum eine Leistung passt und wie hoch sie ungefähr ist. Und wo du sie beantragst.</p>
+  <div class="phone shot"><div class="notch" style="width:90px;height:26px;top:24px"></div><div class="scr"><img id="shot" src="app/s3.png"></div></div>
+  <div class="brandline brand">Steht mir zu?</div>
+</section>
+
+<!-- 6 Vertrauen -->
+<section class="s p">
+  <div class="n">6/7</div>
+  <h2 class="serif">Gratis, anonym, ohne Konto</h2>
+  <div class="checks">
+    <div class="check"><i>✓</i><div>Deine Angaben bleiben auf deinem Gerät<small>Nichts wird an uns gesendet, kein Tracking</small></div></div>
+    <div class="check"><i>✓</i><div>Links direkt zu den Behörden<small>oesterreich.gv.at, Land, AMS, Sozialversicherung …</small></div></div>
+    <div class="check"><i>✓</i><div>Mit Quellen und Prüfdatum<small>Bei jeder Leistung sichtbar</small></div></div>
+    <div class="check"><i>✓</i><div>Für Österreich – auch für Deutschland</div></div>
+  </div>
+  <div class="brandline brand">Steht mir zu?</div>
+</section>
+
+<!-- 7 CTA -->
+<section class="s t">
+  <div class="n">7/7</div>
+  <h2 class="serif" style="margin-top:170px;font-size:84px">Finde in 2 Minuten heraus, was dir zusteht.</h2>
+  <div class="url brand">stehtmirzu.at</div>
+  <div class="pill">Link in Bio</div>
+  <p class="lead" style="margin-top:80px;font-size:38px">Speichern und weiterschicken: Wem könnte das helfen?</p>
+  <div class="brandline" style="font-size:26px;opacity:.7">Unverbindliche Orientierung, keine Rechtsberatung.</div>
+</section>
+
+<script>
+// Screenshot-Ausschnitt: Wohnbeihilfe-Karte mit „Gute Chancen“
+const img = document.getElementById('shot');
+img.style.transform = 'translateY(' + (-680 * 3 * (412/1170)) + 'px)';
+</script>
+</body></html>

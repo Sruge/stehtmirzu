@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+html,body{width:1080px;height:1920px;overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0}
+#a{background:var(--teal);color:#fff}
+#a .box{position:absolute;left:96px;right:110px;top:520px}
+#a .l{font-size:108px;line-height:1.08;margin-bottom:34px}
+#a .hl{color:#ffd166}
+#a .small{font-size:42px;opacity:.85;margin-top:40px;font-family:Inter}
+#b{background:var(--paper)}
+#b h2{position:absolute;left:96px;top:300px;font-size:84px;color:var(--teal)}
+#b .tags{position:absolute;left:96px;right:110px;top:470px;display:flex;flex-wrap:wrap;gap:26px}
+#b .t{font-size:46px;font-weight:600;padding:20px 34px;border-radius:999px;background:#fff;border:3px solid var(--teal);color:var(--teal)}
+#b .t.p{background:var(--teal);color:#fff}
+#b .foot{width:100%;font-size:42px;color:var(--mute);line-height:1.35;margin-top:34px}
+#c{background:var(--teal)}
+#c .cap{position:absolute;left:96px;right:120px;top:190px;color:#fff;height:200px}
+#c .cap div{position:absolute;left:0;top:0;font-size:64px;line-height:1.12}
+#c .cap b{display:inline-block;width:78px;height:78px;border-radius:50%;border:4px solid #fff;text-align:center;line-height:70px;font-family:Inter;font-size:42px;margin-right:22px;vertical-align:12px}
+#d{background:var(--teal);color:#fff;text-align:left}
+#d .l{position:absolute;left:96px;right:120px;font-size:84px;line-height:1.15}
+#d .url{position:absolute;left:96px;top:1000px;font-size:122px}
+#d .bio{position:absolute;left:96px;top:1190px;font-size:46px;background:#fff;color:var(--teal);padding:18px 36px;border-radius:999px;font-weight:600}
+#d .sm{position:absolute;left:96px;top:1340px;font-size:38px;opacity:.85}
+</style></head><body>
+
+<div class="scene" id="a">
+  <div class="box">
+  <div class="l l1 serif">Dir steht vielleicht<br>Geld zu,</div>
+  <div class="l l2 serif">das du <span class="hl">nie</span> beantragt hast.</div>
+  <div class="small">Viele Leistungen gibt es nur auf Antrag.</div>
+  </div>
+</div>
+
+<div class="scene" id="b">
+  <h2 class="serif">Zum Beispiel:</h2>
+  <div class="tags"><div id="tags" style="display:flex;flex-wrap:wrap;gap:26px"></div>
+  <div class="foot">… und viele mehr: über 40 Leistungen und Förderungen für Österreich.</div></div>
+</div>
+
+<div class="scene" id="c">
+  <div class="cap">
+    <div id="c1" class="serif"><b>1</b>Ein paar Eckdaten</div>
+    <div id="c2" class="serif"><b>2</b>Was für dich<br>in Frage kommt</div>
+    <div id="c3" class="serif"><b>3</b>Einschätzung +<br>Link zum Antrag</div>
+  </div>
+  <div class="phone" id="ph" style="left:100px;top:450px;width:880px;height:1800px">
+    <div class="notch"></div>
+    <div class="scr">
+      <img id="i1" src="app/s1.png"><img id="i2" src="app/s2b.png"><img id="i3" src="app/s3.png">
+    </div>
+  </div>
+</div>
+
+<div class="scene" id="d">
+  <div class="l serif" id="d1" style="top:420px">Gratis.</div>
+  <div class="l serif" id="d2" style="top:530px">Anonym.</div>
+  <div class="l serif" id="d3" style="top:640px">In 2 Minuten.</div>
+  <div class="url brand" id="d4">stehtmirzu.at</div>
+  <div class="bio" id="d5">Link in Bio</div>
+  <div class="sm" id="d6">Für Österreich – auch für Deutschland.</div>
+</div>
+
+<script>
+const TAGS = ['Wohnbeihilfe','Heizkostenzuschuss','ORF-Befreiung','Familienbonus','Rezeptgebühren-Befreiung','Schulbeihilfe','Pflegegeld','Fachkräftestipendium','Kesseltausch','Wohnbauförderung','KlimaTicket ermäßigt'];
+document.getElementById('tags').innerHTML = TAGS.map((t,i)=>`<span class="t${i%3===0?' p':''}">${t}</span>`).join('');
+const $ = id => document.getElementById(id);
+const cl = (x,a=0,b=1) => Math.min(b,Math.max(a,x));
+const ease = x => { x = cl(x); return 1 - Math.pow(1 - x, 3); };
+const io = x => { x = cl(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x+2,3)/2; };
+// k: Fortschritt eines Einblendens, das zur Zeit s beginnt und d Sekunden dauert
+const k = (t,s,d=.45) => ease((t-s)/d);
+function show(el, p, dy=40){ el.style.opacity = p; el.style.transform = `translateY(${(1-p)*dy}px)`; }
+function scene(id, t, s, e, fade=.25){
+  const o = Math.min(cl((t-s)/fade), cl((e-t)/fade));
+  $(id).style.opacity = (t>=s && t<=e) ? o : 0;
+}
+const SCALE = 844/1170;          // Screenshot (1170 px breit) -> Bildschirm im Handy
+const px = cssY => cssY*3*SCALE; // CSS-Pixel der Seite -> Pixel im Reel
+window.DURATION = 19;
+window.render = function(t){
+  // A 0–3.4
+  scene('a', t, -1, 3.4);
+  show($('a').querySelector('.l1'), k(t,.15));
+  show($('a').querySelector('.l2'), k(t,1.1));
+  show($('a').querySelector('.small'), k(t,2.0));
+  // B 3.4–7.4
+  scene('b', t, 3.4, 7.4);
+  show($('b').querySelector('h2'), k(t,3.5));
+  [...document.querySelectorAll('#b .t')].forEach((el,i)=>{ const p=k(t,3.75+i*.27,.3); el.style.opacity=p; el.style.transform=`scale(${.7+.3*p})`; });
+  show($('b').querySelector('.foot'), k(t,6.6));
+  // C 7.4–15.2
+  scene('c', t, 7.4, 15.2);
+  const seg = [[7.4,10.0],[10.0,12.6],[12.6,15.2]];
+  seg.forEach(([s,e],i)=>{
+    const cap = $('c'+(i+1)), img = $('i'+(i+1));
+    const vis = t>=s-.001 && t<e;
+    const pin = k(t,s+.05,.35);
+    cap.style.opacity = vis ? pin : 0; cap.style.transform = `translateY(${(1-pin)*30}px)`;
+    // Bild schiebt sich von rechts herein, dann wird gescrollt
+    const slide = i===0 ? 1 : io((t-s)/.45);
+    img.style.opacity = vis || (t>=e && t<e+.45) ? 1 : 0;
+    img.style.zIndex = i+1;
+    const scroll = [[px(870),px(1420)],[0,px(250)],[0,px(640)]][i];
+    const sp = io((t-(s+.6))/(e-s-1.0));
+    img.style.transform = `translate(${(1-slide)*100}%, ${-(scroll[0]+(scroll[1]-scroll[0])*sp)}px)`;
+  });
+  const ph = $('ph'); const pp = k(t,7.45,.6); ph.style.transform = `translateY(${(1-pp)*300}px)`;
+  // D 15.2–19
+  scene('d', t, 15.2, 99);
+  ['d1','d2','d3'].forEach((id,i)=>show($(id), k(t,15.35+i*.35)));
+  show($('d4'), k(t,16.5,.6), 60);
+  show($('d5'), k(t,17.0));
+  show($('d6'), k(t,17.3));
+};
+render(0);
+</script>
+</body></html>
