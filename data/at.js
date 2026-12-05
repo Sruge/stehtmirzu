@@ -84,14 +84,15 @@
 
   const HKZ = {
     'Niederösterreich': ['150 €, Antrag 11.11.2026–31.3.2027 am Gemeindeamt', 'https://www.noe.gv.at/heizkostenzuschuss'],
-    'Steiermark': ['340 €, Antrag seit 1.10.2026', 'https://www.soziales.steiermark.at'],
+    'Steiermark': ['340 €, Antrag 1.10.2026–26.2.2027 am Gemeinde- bzw. Stadtamt', 'https://www.soziales.steiermark.at'],
+    'Vorarlberg': ['bis zu 250 €, Antrag 19.10.2026–12.2.2027 am Gemeindeamt', 'https://vorarlberg.at'],
     'Oberösterreich': ['200 €, Online-Antrag 11.1.–19.3.2027', 'https://www.land-oberoesterreich.gv.at/heizkostenzuschuss.htm'],
     'Tirol': ['250 € – Antragsfrist endete am 31.10.2026', 'https://www.tirol.gv.at'],
     'Salzburg': ['250 € – Antragsfrist endete am 30.9.2026', 'https://www.salzburg.gv.at'],
     'Wien': ['kein pauschaler Zuschuss – einmalige Hilfe über die MA 40 möglich', 'https://www.wien.gv.at'],
   };
   B({
-    id: 'at-heiz', verify: 'Heizkostenzuschuss 2026/27 Vorarlberg, Kärnten, Burgenland', cat: 'Wohnen',
+    id: 'at-heiz', verify: 'Heizkostenzuschuss 2026/27: Kärnten (an Wohnbeihilfe gekoppelt?) und Burgenland (Wärmepreisdeckel?) unklar; Steiermark-Frist und Vorarlberg nur aus Medien/Gemeinden bestätigt', cat: 'Wohnen',
     name: 'Heizkostenzuschuss',
     what: 'Einmalzahlung des Bundeslandes in der Heizsaison für Haushalte mit kleinem Einkommen.',
     amount: 'je nach Land ca. 150–340 € pro Saison',
@@ -111,7 +112,7 @@
     apply: { url: HILFE, label: 'Übersicht (oesterreich.gv.at)', online: false, note: 'Antrag meist am Gemeindeamt.' },
     applyFor: p => HKZ[p.region] && { url: HKZ[p.region][1], label: `Heizkostenzuschuss ${p.region}`, online: p.region === 'Oberösterreich' },
     info: HILFE,
-    src: Object.values(HKZ).map(x => x[1]),
+    src: [...Object.values(HKZ).map(x => x[1]), 'https://www.vol.at/heizkostenzuschuss-startet-wieder/10531739', 'https://www.news.at/buergerservice/heizkostenzuschuss-2026-2027-bundeslaender-ueberblick'],
   });
 
   /* ============ Familie ============ */

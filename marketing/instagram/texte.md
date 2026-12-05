@@ -66,3 +66,21 @@ Reel teilen, Link-Sticker „stehtmirzu.at“ darüber setzen.
 `quelle/` enthält die HTML-Vorlagen und Skripte, aus denen Reel und Karussell erzeugt wurden.
 Bildschirmfotos der Seite: `node quelle/capture.js <pfad-zur-seite> quelle/app`, Reel:
 `node quelle/render.js quelle/reel.html reel.mp4 30`, Karussell: `node quelle/shoot.js` (im Ordner `quelle/`).
+
+## Reel Heizkostenzuschuss (`heizkostenzuschuss.mp4`, 18 s, Dezember–Februar)
+
+Titelbild: `heizkostenzuschuss_cover.png`. Gültig für die Heizsaison 2026/27; vor Ende Februar 2027 posten,
+danach sind die ersten Fristen vorbei.
+
+**Bildtext:**
+
+> Heizkostenzuschuss 2026/27: Hast du ihn schon beantragt? 🔥
+>
+> Steiermark 340 € (bis 26.2.) · Vorarlberg bis zu 250 € (bis 12.2.) · Oberösterreich 200 € (online 11.1.–19.3.)
+> · Niederösterreich 150 € (bis 31.3.). Für Haushalte mit kleinem Einkommen, Antrag meist am Gemeindeamt.
+>
+> Ob du unter die Einkommensgrenze fällst und wo du ihn beantragst: stehtmirzu.at 👉 Link in Bio
+>
+> Stand Dezember 2026, ohne Gewähr. Maßgeblich sind Land und Gemeinde.
+>
+> #heizkostenzuschuss #steiermark #vorarlberg #oberösterreich #niederösterreich #heizkosten #förderung #österreich #stehtmirzu

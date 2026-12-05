@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+html,body{width:1080px;height:1920px;overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0}
+.teal{background:var(--teal);color:#fff}
+.paper{background:var(--paper)}
+.box{position:absolute;left:96px;right:110px}
+.big{font-size:112px;line-height:1.06}
+.mid{font-size:76px;line-height:1.12}
+.sub{font-size:44px;line-height:1.35;opacity:.9}
+.hl{color:#ffd166}
+#a .box{top:470px}
+#a .amt{font-size:230px;line-height:1;margin:30px 0 20px;color:#ffd166}
+#b h2{position:absolute;left:96px;top:260px;font-size:76px;color:var(--teal)}
+#b .sub{position:absolute;left:96px;top:370px;color:var(--mute);font-size:40px}
+.cards{position:absolute;left:96px;right:110px;top:500px;display:grid;gap:30px}
+.card{background:#fff;border:3px solid #dfe5e4;border-radius:32px;padding:34px 40px;display:flex;align-items:center;gap:30px}
+.card .land{font-size:50px;font-weight:600;color:var(--ink)}
+.card .when{font-size:36px;color:var(--mute);margin-top:6px}
+.card .eur{margin-left:auto;font-family:Caslon,serif;font-weight:700;font-size:96px;color:var(--teal);white-space:nowrap}
+.card .eur small{font-family:Inter;font-weight:500;font-size:34px;display:block;text-align:right;color:var(--mute);margin-bottom:-6px}
+#c .box{top:520px}
+#c .row{display:flex;gap:30px;align-items:flex-start;margin-bottom:70px}
+#c .ico{flex:none;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:52px}
+#d .box{top:430px}
+#d .url{font-size:122px;margin-top:70px}
+#d .pill{display:inline-block;margin-top:40px;font-size:46px;background:#fff;color:var(--teal);padding:18px 36px;border-radius:999px;font-weight:600}
+#d .fine{position:absolute;left:96px;right:110px;top:1440px;font-size:30px;opacity:.7;line-height:1.4}
+</style></head><body>
+
+<div class="scene teal" id="a">
+  <div class="box">
+    <div class="big serif" id="a1">Heizen ist teuer?</div>
+    <div class="sub" id="a2" style="margin-top:40px">Viele Bundesländer zahlen dazu. In der Steiermark z. B.</div>
+    <div class="amt serif" id="a3">340 €</div>
+    <div class="sub" id="a4">Heizkostenzuschuss – aber nur auf Antrag.</div>
+  </div>
+</div>
+
+<div class="scene paper" id="b">
+  <h2 class="serif" id="b0">Jetzt noch beantragen</h2>
+  <div class="sub" id="b00">Heizsaison 2026/27 · für kleine Einkommen</div>
+  <div class="cards">
+    <div class="card" id="b1"><div><div class="land">Steiermark</div><div class="when">bis 26. Februar · Gemeinde</div></div><div class="eur">340 €</div></div>
+    <div class="card" id="b2"><div><div class="land">Vorarlberg</div><div class="when">bis 12. Februar · Gemeinde</div></div><div class="eur"><small>bis zu</small>250 €</div></div>
+    <div class="card" id="b3"><div><div class="land">Oberösterreich</div><div class="when">11. Jänner – 19. März · online</div></div><div class="eur">200 €</div></div>
+    <div class="card" id="b4"><div><div class="land">Niederösterreich</div><div class="when">bis 31. März · Gemeinde</div></div><div class="eur">150 €</div></div>
+  </div>
+</div>
+
+<div class="scene teal" id="c">
+  <div class="box">
+    <div class="row" id="c1"><div class="ico">⏱</div><div><div class="mid serif">Tirol &amp; Salzburg</div><div class="sub">Frist für heuer schon vorbei – nächsten Herbst dran denken.</div></div></div>
+    <div class="row" id="c2"><div class="ico">↗</div><div><div class="mid serif">Wien, Kärnten, Burgenland</div><div class="sub">Eigene Regelungen – beim Land oder der Gemeinde nachfragen.</div></div></div>
+  </div>
+</div>
+
+<div class="scene teal" id="d">
+  <div class="box">
+    <div class="big serif" id="d1">Stehst du unter der Einkommens&shy;grenze?</div>
+    <div class="sub" id="d2" style="margin-top:40px">Prüf es in 2 Minuten – mit Link zum Antrag für dein Bundesland.</div>
+    <div class="url brand" id="d3">stehtmirzu.at</div>
+    <div class="pill" id="d4">Link in Bio</div>
+  </div>
+  <div class="fine" id="d5">Stand: Dezember 2026. Angaben ohne Gewähr – maßgeblich sind Land und Gemeinde.</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const cl = (x,a=0,b=1) => Math.min(b,Math.max(a,x));
+const ease = x => { x = cl(x); return 1 - Math.pow(1 - x, 3); };
+const k = (t,s,d=.45) => ease((t-s)/d);
+function show(el, p, dy=40){ el.style.opacity = p; el.style.transform = `translateY(${(1-p)*dy}px)`; }
+function scene(id, t, s, e, fade=.25){ const o = Math.min(cl((t-s)/fade), cl((e-t)/fade)); $(id).style.opacity = (t>=s && t<=e) ? o : 0; }
+window.DURATION = 18;
+window.render = function(t){
+  scene('a', t, -1, 3.6);
+  show($('a1'), k(t,.1)); show($('a2'), k(t,.9)); show($('a4'), k(t,2.1));
+  const p3 = k(t,1.3,.5); $('a3').style.opacity = p3; $('a3').style.transform = `scale(${.6+.4*p3})`; $('a3').style.transformOrigin = 'left center';
+  scene('b', t, 3.6, 10.6);
+  show($('b0'), k(t,3.7)); show($('b00'), k(t,3.9));
+  ['b1','b2','b3','b4'].forEach((id,i)=>{ const p=k(t,4.4+i*.9,.4); $(id).style.opacity=p; $(id).style.transform=`translateX(${(1-p)*120}px)`; });
+  scene('c', t, 10.6, 13.8);
+  show($('c1'), k(t,10.75)); show($('c2'), k(t,11.7));
+  scene('d', t, 13.8, 99);
+  show($('d1'), k(t,13.9)); show($('d2'), k(t,14.6)); show($('d3'), k(t,15.3,.6), 60); show($('d4'), k(t,15.8)); show($('d5'), k(t,16.1));
+};
+render(0);
+</script>
+</body></html>
