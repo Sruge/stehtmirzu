@@ -10,7 +10,7 @@
 <body>
 <header class="band top">
   <div class="wrap">
-    <p class="kicker">Österreich · auch für Deutschland</p>
+    <p class="kicker">Österreich · Deutschland · Südtirol (Testversion)</p>
     <h1>Steht mir zu?</h1>
     <p class="lead">Ein paar Eckdaten genügen, um zu sehen, welche Beihilfen, Zuschüsse und Befreiungen für dich in Frage kommen – mit Link zum offiziellen Antrag.</p>
     <ol class="steps" id="steps">
@@ -33,8 +33,9 @@
             <div class="seg" role="radiogroup" aria-label="Land">
               <label><input type="radio" name="country" value="AT" checked><span>Österreich</span></label>
               <label><input type="radio" name="country" value="DE"><span>Deutschland</span></label>
+              <label><input type="radio" name="country" value="ST"><span>Südtirol</span></label>
             </div>
-            <label class="fld">Bundesland<select name="region" id="region"></select></label>
+            <label class="fld"><span id="regionLabel">Bundesland</span><select name="region" id="region"></select></label>
           </fieldset>
 
           <fieldset>
@@ -65,7 +66,7 @@
                 <small>Miete inkl. Betriebs- und Heizkosten, bzw. Kreditrate</small></label>
               <label class="fld">Staatsbürgerschaft
                 <select name="cit">
-                  <option value="national">Inland (AT bzw. DE)</option>
+                  <option value="national">Staatsbürgerschaft dieses Landes (AT, DE bzw. IT)</option>
                   <option value="eu">EU / EWR / Schweiz</option>
                   <option value="third">anderes Land, mit Aufenthaltstitel</option>
                   <option value="protected">Asyl / Schutzstatus</option>
@@ -161,6 +162,8 @@
 <script src="data/rates.js"></script>
 <script src="data/at.js"></script>
 <script src="data/de.js"></script>
+<script src="data/st.js"></script>
+<script src="data/eu.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

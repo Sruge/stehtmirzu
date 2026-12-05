@@ -3,7 +3,10 @@
     AT: ['Burgenland', 'Kärnten', 'Niederösterreich', 'Oberösterreich', 'Salzburg', 'Steiermark', 'Tirol', 'Vorarlberg', 'Wien'],
     DE: ['Baden-Württemberg', 'Bayern', 'Berlin', 'Brandenburg', 'Bremen', 'Hamburg', 'Hessen', 'Mecklenburg-Vorpommern', 'Niedersachsen',
       'Nordrhein-Westfalen', 'Rheinland-Pfalz', 'Saarland', 'Sachsen', 'Sachsen-Anhalt', 'Schleswig-Holstein', 'Thüringen'],
+    ST: ['Bozen', 'Burggrafenamt', 'Eisacktal', 'Pustertal', 'Salten-Schlern', 'Überetsch-Unterland', 'Vinschgau', 'Wipptal'],
   };
+  const COUNTRY = { AT: 'Österreich', DE: 'Deutschland', ST: 'Südtirol' };
+  const REGION_LABEL = { AT: 'Bundesland', DE: 'Bundesland', ST: 'Bezirk' };
   const LABEL = { 3: 'Wahrscheinlich', 2: 'Möglich', 1: 'Eher nicht' };
   const STAMP = { 3: 'Gute Chancen', 2: 'Prüfen lohnt sich', 1: 'Eher kein Anspruch' };
   const KEY = 'foerdercheck-v1';
@@ -20,6 +23,7 @@
   function fillRegions() {
     const c = f.country.value, sel = $('#region'), cur = sel.value;
     sel.innerHTML = REGIONS[c].map(r => `<option>${esc(r)}</option>`).join('');
+    $('#regionLabel').textContent = REGION_LABEL[c];
     if (REGIONS[c].includes(cur)) sel.value = cur;
   }
   function renderKids() {
@@ -148,7 +152,7 @@
     const p = profile();
     const list = BENEFITS.filter(b => state.selected.includes(b.id) && b.pre(p));
     $('#checks').innerHTML = list.map(b => `<article class="check" id="c-${b.id}">
-      <div><span class="tag">${esc(b.cat)}</span><h3>${esc(b.name)}</h3><p class="what">${esc(b.what)}<br><strong>${esc(b.amount)}</strong></p>
+      <div><span class="tag">${esc(b.cat)}</span><h3>${esc(b.name)}</h3><p class="what">${esc(b.what)}<br><strong>${esc(b.amount)}</strong>${b.eu ? `<br><span class="eu">EU: ${esc(b.eu)}</span>` : ''}</p>
       <div class="qs">${qHtml(b, p) || '<p class="hint">Keine Zusatzfragen nötig.</p>'}</div></div>
       <div data-v="${b.id}">${verdictHtml(b, p)}</div></article>`).join('');
     renderSum(list, p);
@@ -168,7 +172,7 @@
 
   function asText() {
     const p = profile();
-    const lines = [`Steht mir zu (${p.country === 'AT' ? 'Österreich' : 'Deutschland'}, ${p.region}) – unverbindliche Einschätzung`, ''];
+    const lines = [`Steht mir zu (${COUNTRY[p.country]}, ${p.region}) – unverbindliche Einschätzung`, ''];
     BENEFITS.filter(b => state.selected.includes(b.id) && b.pre(p)).forEach(b => {
       const { lv, reasons } = evaluate(b, p);
       lines.push(`${b.name}: ${STAMP[lv]}`, ...reasons.map(r => '  – ' + r), `  Antrag: ${applyOf(b, p).url}`, '');

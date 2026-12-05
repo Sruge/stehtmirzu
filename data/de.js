@@ -591,7 +591,7 @@
   /* ============ Vorhaben: Sanieren, Heizung, Photovoltaik ============ */
 
   B({
-    id: 'de-kfw458', verify: 'Höchstfördersatz 70 % oder 80 % (Quellen widersprüchlich); Kürzungen ab 1.2.2027', cat: 'Sanieren & Energie', plan: 'renovate',
+    id: 'de-kfw458', eu: 'Die Bundesförderung für effiziente Gebäude (BEG) ist Teil des deutschen Aufbau- und Resilienzplans (EU-mitfinanziert).', verify: 'Höchstfördersatz 70 % oder 80 % (Quellen widersprüchlich); Kürzungen ab 1.2.2027', cat: 'Sanieren & Energie', plan: 'renovate',
     name: 'KfW Heizungsförderung (458)',
     what: 'Zuschuss für den Tausch zu Wärmepumpe, Biomasse, Fernwärme u. a. im selbst bewohnten Haus.',
     amount: '30 % Grundförderung + Klimabonus 16 % + Einkommensbonus bis 40 %, förderfähige Kosten max. 28.000 €',

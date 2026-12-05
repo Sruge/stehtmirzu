@@ -557,7 +557,7 @@
   /* ============ Vorhaben: Sanieren, Heizung, Photovoltaik ============ */
 
   B({
-    id: 'at-kesseltausch', verify: 'Sanierungsoffensive 2027: Start und Konditionen', cat: 'Sanieren & Energie', plan: 'renovate', until: '2026-12-31',
+    id: 'at-kesseltausch', eu: 'Teil des österreichischen Aufbauplans, mitfinanziert aus der EU-Aufbau- und Resilienzfazilität.', verify: 'Sanierungsoffensive 2027: Start und Konditionen', cat: 'Sanieren & Energie', plan: 'renovate', until: '2026-12-31',
     name: 'Kesseltausch 2026 (Raus aus Öl und Gas)',
     what: 'Bundeszuschuss für den Tausch einer fossilen Heizung gegen Wärmepumpe, Fern- oder Holzheizung im Ein-/Zweifamilienhaus.',
     amount: 'bis 5.000 € (Wärmepumpe), 4.000 € (Nah-/Fernwärme), 6.000 € (Holzzentralheizung) + Landesförderung',

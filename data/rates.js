@@ -37,6 +37,15 @@
     atAngBonus:   { v: [134.30, 1710.90], label: 'Angehörigenbonus / Einkommensgrenze', validUntil: '2026-12-31', src: 'https://www.oesterreich.gv.at/themen/pflege/5/Seite.360524.html' },
     atKsvf:       { v: [6613.20, 35821.50, 3306.60, 1896], label: 'KSVF Unter-/Obergrenze, Zuschlag je Kind, max. Zuschuss / Jahr', validUntil: '2026-12-31', src: 'https://www.ksvf.at/id-4-mindestgrenze-274' },
     atKlima:      { v: [1400, 1050], label: 'KlimaTicket Ö Classic / ermäßigt', validUntil: '2026-12-31', src: 'https://www.klimaticket.at' },
+
+    // ---------- Südtirol (Test) ----------
+    stLfg:        { v: 200,    label: 'Landesfamiliengeld pro Kind / Monat (0–3 J.)', validUntil: '2026-12-31', src: 'https://familie.provinz.bz.it/de/finanzielle-leistungen' },
+    stLkg:        { v: [76, 68, 60], label: 'Landeskindergeld pro Kind / Monat nach ISEE bis 15.000 / 30.000 / 46.000 €', validUntil: '2026-12-31', src: 'https://landesregierung.provinz.bz.it/de/news/jetzt-isee-erklarung-machen-ab-2026-hohere-kindergeldbeitrage-nutzen' },
+    stAuu:        { v: [203.80, 58.30, 17468.51, 46582.71], label: 'Assegno unico max / min pro Kind, ISEE-Schwellen', validUntil: '2026-12-31', src: 'https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.assegno-unico-2026-presentazione-domanda-e-aggiornamento-importi.html' },
+    stPflege:     { v: [599, 900, 1350, 1800], label: 'Pflegegeld Südtirol Stufe 1–4 (Stand unklar)', validUntil: '2026-12-31', src: 'https://mycivis.civis.bz.it/de/Services/ServiceDetail/?lid=1016144' },
+    stBegl:       { v: 552.57, label: 'Begleitungsgeld Zivilinvalide / Monat', validUntil: '2026-12-31', src: 'https://mycivis.civis.bz.it/de/Services/ServiceDetail/?lid=1014340' },
+    stBonusIsee:  { v: 9796,   label: 'Bonus sociale ISEE-Grenze', validUntil: '2026-12-31', src: 'https://www.arera.it/comunicati-stampa/dettaglio/bonus-sociali-arera-alza-a-9796-euro-la-soglia-isee-per-laccesso-alle-agevolazioni-per-acqua-luce-gas-e-rifiuti' },
+    stNaspiMax:   { v: 1584.70, label: 'NASpI Höchstbetrag brutto / Monat', validUntil: '2026-12-31', src: 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50593.naspi-indennit-mensile-di-disoccupazione.html' },
   };
 
   // ---------- Hilfsfunktionen für data/*.js ----------
@@ -48,7 +57,7 @@
     ct: n => n.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),   // 138,40
     has: (p, s) => p.special.includes(s),
     kids: (p, max = 18) => p.kids.filter(a => a < max).length,
-    lowIncome: p => p.income < (p.country === 'AT' ? H.atAz(p) * 1.25 : H.deNeed(p) + 300),
+    lowIncome: p => p.income < (p.country === 'AT' ? H.atAz(p) * 1.25 : p.country === 'ST' ? H.stNeed(p) * 1.3 : H.deNeed(p) + 300),
 
     // Deutschland
     deRbKid: a => { const k = v('deRbKids'); return a < 6 ? k[0] : a < 14 ? k[1] : a < 18 ? k[2] : k[3]; },
@@ -78,6 +87,10 @@
       return (p.partner ? b * 1.4 : b) + p.otherAdults * b * 0.45 + H.kids(p) * b * 0.25;
     },
     atAz: p => (p.partner ? v('atAzCouple') : v('atAzSingle')) + p.kids.length * v('atAzKid'),
+    // Südtirol (grobe Näherungen – ISEE/EEVE berücksichtigen auch Vermögen und Freibeträge)
+    stScale: n => [1, 1, 1.57, 2.04, 2.46, 2.85][Math.min(n, 5)] + Math.max(0, n - 5) * 0.35,
+    stIsee: p => p.income * 12 / H.stScale(p.hh),          // ISEE-Schätzung aus dem Netto, ohne Vermögen
+    stNeed: p => 700 * H.stScale(p.hh) + (p.housing === 'rent' ? (p.housingCost || 0) * 0.5 : 0),
     atOrf: p => { const [a, b, c] = v('atOrf'); return (p.partner ? b : a) + (p.hh - (p.partner ? 2 : 1)) * c; },
   };
 
